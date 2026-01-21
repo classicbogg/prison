@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prison Architect: Архитектура тюрьмы</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Prison Architect</h1>
+      <nav aria-label="Главное меню">
+        <ul>
+          <li><a href="#about">О игре</a></li>
+          <li><a href="#prisoners">Заключённые</a></li>
+          <li><a href="#reforms">Реформы и управление</a></li>
+          <li><a href="#staff">Сотрудники</a></li>
+          <li><button id="feedbackButton" class="feedback-button">Обратная связь</button></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Стань архитектором тюрьмы</h2>
+        <p>
+          Управляй постройкой и развитием исправительного учреждения, следи за
+          безопасностью и благополучием заключённых и персонала. Здесь ты
+          узнаешь основы игры, познакомишься с персонажами и научишься строить
+          эффективную тюрьму.
+        </p>
+        <button id="helpButton" class="cta-button">Связаться</button>
+      </div>
+    </section>
+
+    <main>
+      <section id="about">
+        <h2>Об игре</h2>
+        <p>
+          <strong>Prison Architect</strong> — это компьютерная игра в жанре
+          строительства и управления, в которой игрок исполняет роль
+          архитектора и управляющего частной тюрьмой. Ваши задачи включают
+          проектирование помещений, прокладку коммуникаций и наём персонала:
+          надсмотрщиков, охранников и специалиста по финансам, который открывает
+          доступ к управлению бюджетом. Игрок несёт ответственность за
+          финансы, безопасность и реформу заключённых, должен планировать
+          режим дня, обеспечивать соблюдение потребностей и запускать
+          образовательные и трудовые программы, чтобы снизить рецидива.
+        </p>
+      </section>
+
+      <section id="prisoners">
+        <h2>Заключённые</h2>
+        <p>
+          В вашем учреждении проживают заключённые различных категорий безопасности. 
+          Ниже приведены несколько вымышленных личных дел — они помогут вам
+          погрузиться в атмосферу игры и напомнят, что за каждым преступлением стоит
+          человек со своей историей.
+        </p>
+        <!-- Сетка с личными делами заключённых -->
+        <div class="case-grid" id="prisonerGrid">
+          <div class="case-card">
+            <h3>Пётр «Художник» Иванов</h3>
+            <p><strong>Преступление:</strong> подделка документов, низкая категория безопасности.</p>
+            <p><strong>Личность:</strong> тихий и талантливый художник, который использовал своё мастерство в нелегальных целях. Часто рисует на стенах камеры.</p>
+          </div>
+          <div class="case-card">
+            <h3>Алексей «Железный» Смирнов</h3>
+            <p><strong>Преступление:</strong> взлом сейфов и банковских систем, средняя категория безопасности.</p>
+            <p><strong>Личность:</strong> хитрый и атлетичный, постоянно строит планы побега. Хорошо работает с инструментами и часто помогает на кухне.</p>
+          </div>
+          <div class="case-card">
+            <h3>Виктория «Снежинка» Петрова</h3>
+            <p><strong>Преступление:</strong> крупномасштабное кибермошенничество, высокая категория безопасности.</p>
+            <p><strong>Личность:</strong> умна и расчётлива, умеет манипулировать окружающими. Её привлекают занятия программированием и психология.</p>
+          </div>
+          <div class="case-card">
+            <h3>Сергей «Чистильщик» Головин</h3>
+            <p><strong>Преступление:</strong> вымогательство и шантаж, высокая категория безопасности.</p>
+            <p><strong>Личность:</strong> дисциплинированный и скрытный, был профессиональным уборщиком в гостинице, теперь помогает поддерживать порядок на блоках.</p>
+          </div>
+        </div>
+
+        <!-- Кнопка для добавления нового дела и скрытая форма -->
+        <div class="add-case-container">
+          <button id="addCaseBtn" class="secondary-button">Добавить дело</button>
+          <form id="addCaseForm" class="section-form hidden" autocomplete="off">
+            <div class="form-row">
+              <label for="caseName">Имя и прозвище:</label>
+              <input type="text" id="caseName" name="caseName" required />
+            </div>
+            <div class="form-row">
+              <label for="caseCrime">Преступление:</label>
+              <input type="text" id="caseCrime" name="caseCrime" required />
+            </div>
+            <div class="form-row">
+              <label for="caseSecurity">Категория безопасности:</label>
+              <select id="caseSecurity" name="caseSecurity">
+                <option value="низкая">Низкая</option>
+                <option value="средняя">Средняя</option>
+                <option value="высокая">Высокая</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="casePersonality">Личность:</label>
+              <textarea id="casePersonality" name="casePersonality" rows="3" required></textarea>
+            </div>
+            <div class="form-row form-actions">
+              <button type="submit" class="submit-button">Добавить</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="reforms">
+        <h2>Реформы и управление</h2>
+        <p>
+          Залог успешного учреждения — правильный баланс между жёсткостью и гуманностью.
+          Как управляющий, вы не только строите камеры и стены, но и
+          составляете расписание, распределяете зоны, следите за потребностями заключённых
+          и персонала. Важную роль играют образовательные и трудовые программы:
+          курсы грамотности, терапия, лицензии на труд и даже занятия йогой. 
+          Эти инициативы помогают осуждённым освоить новые навыки и уменьшить
+          вероятность рецидива.
+        </p>
+        <p>
+          Финансовый менеджмент также имеет значение: наймите бухгалтера, чтобы
+          открыть доступ к финансам, и планируйте расходы на охрану, питание,
+          обслуживание зданий и программы. Своевременная модернизация систем
+          безопасности и грамотное управление персоналом позволят избежать
+          беспорядков и добиться устойчивого развития.
+        </p>
+      </section>
+
+      <!-- Финансовый расчёт -->
+      <section id="finance">
+        <h2>Финансовый расчёт</h2>
+        <p>
+          Рассчитайте ежемесячные расходы вашего учреждения, исходя из количества
+          заключённых, персонала и дополнительных программ. Введите значения
+          ниже, чтобы получить приблизительную смету.
+        </p>
+        <form id="financeForm" class="section-form" autocomplete="off">
+          <div class="form-row">
+            <label for="numPrisoners">Количество заключённых:</label>
+            <input type="number" id="numPrisoners" name="numPrisoners" min="0" required />
+          </div>
+          <div class="form-row">
+            <label for="costPerPrisoner">Расход на одного заключённого в день (руб):</label>
+            <input type="number" id="costPerPrisoner" name="costPerPrisoner" min="0" required />
+          </div>
+          <div class="form-row">
+            <label for="numStaff">Количество персонала:</label>
+            <input type="number" id="numStaff" name="numStaff" min="0" required />
+          </div>
+          <div class="form-row">
+            <label for="salaryPerStaff">Зарплата одного сотрудника в день (руб):</label>
+            <input type="number" id="salaryPerStaff" name="salaryPerStaff" min="0" required />
+          </div>
+          <div class="form-row">
+            <label for="programCost">Дополнительные расходы на программы в день (руб):</label>
+            <input type="number" id="programCost" name="programCost" min="0" required />
+          </div>
+          <div class="form-row form-actions">
+            <button type="submit" class="submit-button">Рассчитать</button>
+          </div>
+        </form>
+        <div id="financeResult" class="result"></div>
+      </section>
+
+      <section id="staff">
+        <h2>Сотрудники</h2>
+        <p>
+          Хороший персонал — основа эффективного исправительного учреждения.
+          Каждый специалист играет важную роль: от директора, задающего стратегию,
+          до психолога, работающего с заключёнными. Представляем несколько
+          вымышленных личных дел сотрудников для атмосферности.
+        </p>
+        <div class="case-grid">
+          <div class="case-card">
+            <h3>Николай Сафронов — Директор</h3>
+            <p><strong>Возраст:</strong> 53 года</p>
+            <p><strong>Роль:</strong> управляет бюджетом, контролирует строительство и развитие тюрьмы, принимает стратегические решения.</p>
+            <p><strong>Характер:</strong> прагматичный и требовательный, считает безопасность и реформы равнозначно важными.</p>
+          </div>
+          <div class="case-card">
+            <h3>Марина Волкова — Шеф охраны</h3>
+            <p><strong>Возраст:</strong> 45 лет</p>
+            <p><strong>Роль:</strong> возглавляет службу безопасности, координирует работу охранников, следит за соблюдением режима и реагирует на инциденты.</p>
+            <p><strong>Характер:</strong> внимательная к деталям и строгая, но заботится о дисциплине без лишней жестокости.</p>
+          </div>
+          <div class="case-card">
+            <h3>Алексей Козлов — Бухгалтер</h3>
+            <p><strong>Возраст:</strong> 40 лет</p>
+            <p><strong>Роль:</strong> ведёт финансовые отчёты, рассчитывает расходы на питание, охрану, реформы и модернизацию, открывает доступ к финансовому отчёту.</p>
+            <p><strong>Характер:</strong> педантичный и пунктуальный, контролирует каждый рубль и любит порядок в документах.</p>
+          </div>
+          <div class="case-card">
+            <h3>Ольга Миронова — Психолог</h3>
+            <p><strong>Возраст:</strong> 38 лет</p>
+            <p><strong>Роль:</strong> проводит сеансы психотерапии, оценивает психическое состояние заключённых, организует программы реабилитации.</p>
+            <p><strong>Характер:</strong> эмпатичная и профессиональная, умеет находить подход к самым разным людям.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Примечание:</strong> этот сайт создан фанатами игры <em>Prison Architect</em>. Представленная информация и персонажи являются вымышленными и предназначены для развлечения и обучения.</p>
+      <p>Соблюдайте законы и этические нормы при строительстве виртуальных и реальных объектов.</p>
+      <p class="copyright">© 2026 Prison Architect Fan Project</p>
+    </footer>
+
+    <div id="feedbackModal" class="modal" aria-hidden="true">
+      <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+        <header class="modal-header">
+          <h2 id="feedbackTitle">Форма обратной связи</h2>
+          <button id="closeModal" class="close-button" aria-label="Закрыть окно">x</button>
+        </header>
+        <form id="feedbackForm" autocomplete="off">
+          <div class="form-group">
+            <label for="message">Ваше сообщение:</label>
+            <textarea id="message" name="message" rows="6" required placeholder="Опишите ваше предложение или сообщение"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="subject">Тема обращения:</label>
+            <select id="subject" name="subject">
+              <option value="general">Общее</option>
+              <option value="idea">Предложение идеи</option>
+              <option value="bug">Сообщение об ошибке</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="submit-button">Отправить</button>
+          </div>
+          <p class="privacy-note">
+            Мы уважаем вашу конфиденциальность. Отправленные сообщения
+            сохраняются анонимно и используются только для улучшения сайта.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
